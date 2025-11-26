@@ -12,7 +12,7 @@ Thank you for considering contributing! Your help makes this project better for 
 2. **Clone your fork locally**  
    ```bash
    git clone https://github.com/muzaffaar/SDM2025FALLRENTAL.git
-   cd SDM-Group-Work
+   cd SDM2025FALLRENTAL
    ```
 
 3. **Create a branch for your work**  
