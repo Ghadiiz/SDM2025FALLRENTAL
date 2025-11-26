@@ -92,8 +92,33 @@
             @foreach($rentals as $rental)
                 <div class="col-md-4 mb-4">
                     <div class="card listing-card shadow-sm">
-                        <img src="{{ $rental->images->first()->image_path ?? 'https://via.placeholder.com/400x200?text=No+Image' }}"
-                             class="card-img-top" alt="rental image">
+                        @if($rental->images->count())
+                            <div id="carouselRental{{ $rental->id }}" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                    @foreach($rental->images as $key => $img)
+                                        <div class="carousel-item @if($key == 0) active @endif">
+                                            <img src="{{ asset('storage/'.$img->image_path) }}"
+                                                 class="d-block w-100 rounded-top"
+                                                 alt="rental image"
+                                                 style="height: 220px; object-fit: cover;">
+                                        </div>
+                                    @endforeach
+                                </div>
+                                @if($rental->images->count() > 1)
+                                    <button class="carousel-control-prev" type="button"
+                                            data-bs-target="#carouselRental{{ $rental->id }}" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon"></span>
+                                    </button>
+                                    <button class="carousel-control-next" type="button"
+                                            data-bs-target="#carouselRental{{ $rental->id }}" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon"></span>
+                                    </button>
+                                @endif
+                            </div>
+                        @else
+                            <img src="{{ asset('images/default.jpg') }}" class="card-img-top"
+                                 alt="no image" style="height: 220px; object-fit: cover;">
+                        @endif
 
                         <div class="card-body">
                             <h5 class="card-title">{{ $rental->title }}</h5>
